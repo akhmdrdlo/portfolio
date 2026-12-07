@@ -40,6 +40,22 @@ function useColumns() {
   return cols;
 }
 
+/** 3D lean toward the pointer (fine pointers with motion allowed only). */
+function tiltMove(e: React.PointerEvent<HTMLElement>) {
+  if (e.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const el = e.currentTarget.querySelector<HTMLElement>("[data-tilt]");
+  if (!el) return;
+  const r = e.currentTarget.getBoundingClientRect();
+  const x = (e.clientX - r.left) / r.width - 0.5;
+  const y = (e.clientY - r.top) / r.height - 0.5;
+  el.style.transform = `rotateY(${x * 14}deg) rotateX(${-y * 14}deg) translateZ(0)`;
+}
+
+function tiltReset(e: React.PointerEvent<HTMLElement>) {
+  const el = e.currentTarget.querySelector<HTMLElement>("[data-tilt]");
+  if (el) el.style.transform = "";
+}
+
 const COLUMN_SPEEDS = [0.35, -0.25, 0.55];
 
 export function Works() {
@@ -139,15 +155,19 @@ export function Works() {
                     className="group text-left"
                     aria-label={`Lihat ${w.title}, ${w.client}`}
                   >
-                    <StickerCard
-                      image={w.image}
-                      alt=""
-                      tag={w.tag}
-                      tilt={TILTS[(ci * 3 + i) % TILTS.length]}
-                      sizes="(min-width: 1024px) 30vw, 46vw"
-                      imageClassName={w.cutout ? "max-h-[560px] bg-cream p-3 md:p-6" : "max-h-[560px]"}
-                      fit={w.category === "branding" ? "contain" : "cover"}
-                    />
+                    <span className="block [perspective:900px]" onPointerMove={tiltMove} onPointerLeave={tiltReset}>
+                      <span data-tilt className="block transition-transform duration-300 ease-out [transform-style:preserve-3d]">
+                        <StickerCard
+                          image={w.image}
+                          alt=""
+                          tag={w.tag}
+                          tilt={TILTS[(ci * 3 + i) % TILTS.length]}
+                          sizes="(min-width: 1024px) 30vw, 46vw"
+                          imageClassName={w.cutout ? "max-h-[560px] bg-cream p-3 md:p-6" : "max-h-[560px]"}
+                          fit={w.category === "branding" ? "contain" : "cover"}
+                        />
+                      </span>
+                    </span>
                     <span className="mt-3 flex items-start justify-between gap-2 px-0.5 md:mt-4 md:gap-3 md:px-1">
                       <span className="min-w-0">
                         <span className="block text-sm font-bold leading-snug text-ink transition-colors group-hover:text-terracotta md:text-base">{w.title}</span>

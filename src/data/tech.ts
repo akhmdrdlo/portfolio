@@ -31,7 +31,7 @@ export const certifications: Certification[] = [
 export type Publication = { title: string; venue: string };
 
 export const publications: Publication[] = [
-  { title: "SWIF: Warehouse Automation System using Agile Methods", venue: "Sistem informasi" },
+  { title: "SWIF: Warehouse Automation System using Agile Methods", venue: "Agile & sistem informasi gudang" },
   { title: "Data-Driven Insights of the Ecotheology Implementation at Islamic Schools in Indonesia using Machine Learning", venue: "ASCI Journal" },
   { title: "Performance Comparison of KNN, Decision Tree, and SVM Algorithms for Diabetes Classification", venue: "CoreID Journal" },
 ];

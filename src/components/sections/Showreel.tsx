@@ -13,11 +13,24 @@ export function Showreel() {
     () => {
       const mm = gsap.matchMedia();
       mm.add(MQ.motion, () => {
+        const frame = root.current?.querySelector<HTMLElement>("[data-reel-frame]");
+        if (!frame) return;
+        // Enter: frame straightens as the section arrives.
         gsap.fromTo(
-          "[data-reel-frame]",
-          { scale: 0.86, rotate: -1.5 },
-          { scale: 1, rotate: 0, ease: "none", scrollTrigger: { trigger: root.current, start: "top bottom", end: "center center", scrub: true } },
+          frame,
+          { rotate: -2, scale: 0.8 },
+          { rotate: 0, scale: 0.86, ease: "none", scrollTrigger: { trigger: root.current, start: "top bottom", end: "top top", scrub: true } },
         );
+        // Pinned: the frame zooms until it spans the viewport width, the heading fades away.
+        gsap
+          .timeline({ scrollTrigger: { trigger: root.current, start: "top top", end: "+=110%", scrub: 1, pin: true, invalidateOnRefresh: true } })
+          .to(frame, {
+            scale: () => Math.min(window.innerWidth / frame.offsetWidth, (window.innerHeight * 0.96) / frame.offsetHeight),
+            // Pull the frame to the viewport centre (the heading above it pushes it down).
+            y: () => window.innerHeight / 2 - (frame.offsetTop + frame.offsetHeight / 2),
+            ease: "power1.inOut",
+          })
+          .to("[data-reel-head]", { autoAlpha: 0, y: -40, ease: "none" }, 0);
         gsap.to("[data-reel-spark]", { rotate: 360, ease: "none", scrollTrigger: { trigger: root.current, start: "top bottom", end: "bottom top", scrub: 0.6 } });
       });
       return () => mm.revert();
@@ -26,10 +39,10 @@ export function Showreel() {
   );
 
   return (
-    <section ref={root} aria-label="Showreel" className="relative overflow-clip bg-navy-deep pb-20 pt-12 md:pb-28 md:pt-16">
+    <section ref={root} aria-label="Showreel" className="relative flex min-h-[100svh] flex-col justify-center overflow-clip bg-navy-deep py-12 md:py-16">
       <PixelCluster className="absolute right-6 top-6 md:right-12" pattern={[[0, 0, 1], [1, 0, 2], [1, 1, 1], [2, 1, 2]]} />
-      <div className="mx-auto max-w-[1280px] px-4 md:px-8">
-        <div className="mb-6 flex items-end justify-between gap-4 text-ink-inverse md:mb-8">
+      <div className="mx-auto w-full max-w-[1280px] px-4 md:px-8">
+        <div data-reel-head className="mb-6 flex items-end justify-between gap-4 text-ink-inverse md:mb-8">
           <p className="display text-[clamp(2.4rem,6vw,4.5rem)] !text-ink-inverse">
             Showreel<span className="text-terracotta">.</span>
           </p>

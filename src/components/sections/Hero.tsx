@@ -100,9 +100,9 @@ export function Hero() {
       {/* Showreel background: silent loop at the very back, tinted to canvas so the name stays legible */}
       <div aria-hidden="true" className="absolute inset-0 z-0 overflow-clip">
         <div data-hero-video className="absolute inset-[-6%_0_-6%_0]">
-          <LoopVideo src="/video/showreel-hero.mp4" poster="/video/showreel-hero.webp" className="h-full w-full object-cover" />
+          <LoopVideo src="/video/showreel-hero.mp4" poster="/video/showreel-hero.webp" className="h-full w-full scale-110 object-cover blur-md" />
         </div>
-        <div className="absolute inset-0 bg-canvas/55" />
+        <div className="absolute inset-0 bg-canvas/70" />
         <div className="absolute inset-0 bg-gradient-to-b from-canvas/50 via-transparent to-canvas/60" />
       </div>
 

@@ -103,7 +103,7 @@ export const works: Work[] = [
   {
     id: "banner-idul-fitri",
     title: "Mini Trivia Idul Fitri",
-    client: "Konten musiman",
+    client: "Banner sosial media",
     category: "sosmed",
     tag: "Banner",
     summary: "Banner header untuk konten trivia Lebaran.",
@@ -144,7 +144,7 @@ export const works: Work[] = [
   {
     id: "compro-merah",
     title: "Company Profile Merah",
-    client: "Klien korporat",
+    client: "Desain company profile",
     category: "compro",
     tag: "Compro",
     summary: "Company profile beberapa halaman dengan warna utama merah.",
@@ -155,7 +155,7 @@ export const works: Work[] = [
   {
     id: "compro-oranye",
     title: "Profil Infrastruktur",
-    client: "Klien industri",
+    client: "Desain company profile",
     category: "compro",
     tag: "Compro",
     summary: "Halaman company profile dengan potongan diagonal oranye dan biru.",
@@ -185,7 +185,7 @@ export const works: Work[] = [
   {
     id: "maskot-rusa",
     title: "Maskot Rusa",
-    client: "Maskot acara",
+    client: "Desain maskot",
     category: "branding",
     tag: "Maskot",
     summary: "Maskot rusa berjersey biru, dibuat dalam pose melambai dan pose standby.",
@@ -200,7 +200,7 @@ export const works: Work[] = [
   {
     id: "maskot-kucing",
     title: "Maskot Kucing",
-    client: "Maskot acara",
+    client: "Desain maskot",
     category: "branding",
     tag: "Maskot",
     summary: "Maskot kucing oranye-putih dengan helm ksatria.",
@@ -221,7 +221,7 @@ export const works: Work[] = [
   {
     id: "logo-bakers-aunty",
     title: "Bakers Kitchen & Aunty Didi's",
-    client: "UMKM kuliner",
+    client: "Logo usaha kuliner",
     category: "branding",
     tag: "Logo UMKM",
     summary: "Dua logo usaha kuliner. Yang kedua pakai lettering tangan.",
@@ -231,7 +231,7 @@ export const works: Work[] = [
   {
     id: "logo-ombak",
     title: "Ombak & Bukit",
-    client: "Brand wisata",
+    client: "Desain logo",
     category: "branding",
     tag: "Logo",
     summary: "Logo emblem berisi ombak, pohon kelapa, dan bukit.",
@@ -241,7 +241,7 @@ export const works: Work[] = [
   {
     id: "logo-nyapa",
     title: "Nyapa (Nyari Apa Aja)",
-    client: "Startup lokal",
+    client: "Desain logo",
     category: "branding",
     tag: "Logo",
     summary: "Logo dari dua bentuk balon chat yang saling mengunci.",
@@ -251,10 +251,10 @@ export const works: Work[] = [
   {
     id: "logo-phoenix",
     title: "Phoenix",
-    client: "Eksplorasi personal",
+    client: "Desain logo",
     category: "branding",
     tag: "Logo",
-    summary: "Latihan logo burung phoenix dengan gradasi biru.",
+    summary: "Logo burung phoenix dengan gradasi biru.",
     image: { src: "/work/logo-phoenix.webp", w: 188, h: 202 },
     palette: ["#1F6FB5", "#5BC0EB", "#1A1A1A"],
   },
@@ -330,7 +330,7 @@ export const videos: Video[] = [
     client: "KKN UIN SGD Bandung",
     category: "cinematic",
     year: 2025,
-    summary: "Rangkuman kegiatan KKN dari hari pertama sampai perpisahan.",
+    summary: "After movie kegiatan KKN.",
     source: { kind: "drive", fileId: "1w6ohDH6pi2TNiUa3E8dFDbLJHQax3eSX" },
   },
   {
@@ -345,10 +345,10 @@ export const videos: Video[] = [
   {
     id: "tutur-project",
     title: "Tutur Project",
-    client: "Proyek film",
+    client: "Proyek video",
     category: "cinematic",
     year: 2025,
-    summary: "Proyek video naratif.",
+    summary: "Proyek video Tutur.",
     source: { kind: "drive", fileId: "1gMN26ETK3lMX9Hr0w81VOQAjgJ-6CbhW" },
   },
   {
@@ -372,19 +372,19 @@ export const videos: Video[] = [
   {
     id: "tour-highlight",
     title: "Tour Highlight",
-    client: "Dokumentasi perjalanan",
+    client: "Video highlight",
     category: "cinematic",
     year: 2024,
-    summary: "Highlight perjalanan tur.",
+    summary: "Video highlight tur.",
     source: { kind: "drive", fileId: "17FqtzwtLJvbs0EBpLj7TujmktuPhQ_yp" },
   },
   {
     id: "bad-days-project",
     title: "Bad Days Project",
-    client: "Proyek personal",
+    client: "Proyek video",
     category: "cinematic",
     year: 2024,
-    summary: "Video pendek bertema hari-hari yang berat.",
+    summary: "Proyek video pendek.",
     source: { kind: "drive", fileId: "1TotErP_Ms6cHETNSvmdeCD4-iqiZgcM5" },
   },
 
