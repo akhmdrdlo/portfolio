@@ -40,7 +40,7 @@ export function Photos() {
   return (
     <RevealSection className="relative overflow-clip bg-canvas py-24 md:py-32" ariaLabel="Fotografi">
       <div className="mx-auto mb-14 flex max-w-[1440px] flex-col gap-6 px-4 md:flex-row md:items-end md:justify-between md:px-8">
-        <SectionHeading index="04" eyebrow="Lewat lensa" title={<>Dari balik<br /><span className="text-terracotta">kamera.</span></>} />
+        <SectionHeading title={<>Dari balik<br />kamera.</>} />
         <p className="max-w-sm text-ink-body" data-reveal>
           Landscape Manglayang, lomba Agustusan, dan latihan teknik kamera. Klik foto untuk lihat ukuran penuh.
         </p>
@@ -66,9 +66,9 @@ export function Photos() {
                     alt=""
                     fill
                     sizes="(min-width: 768px) 36vw, 70vw"
-                    className="object-cover transition-transform duration-700 ease-out-expo group-hover:scale-105"
+                    className="object-cover"
                   />
-                  <span className="absolute inset-x-0 bottom-0 translate-y-full bg-gradient-to-t from-navy-deep/90 to-transparent p-4 text-left text-ink-inverse transition-transform duration-500 ease-out-expo group-hover:translate-y-0 group-focus-visible:translate-y-0">
+                  <span className="absolute inset-x-0 bottom-0 opacity-0 bg-gradient-to-t from-navy-deep/90 to-transparent p-4 text-left text-ink-inverse transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
                     <span className="block font-bold">{p.title}</span>
                     <span className="block text-xs text-ink-inverse/80">{p.caption}</span>
                   </span>

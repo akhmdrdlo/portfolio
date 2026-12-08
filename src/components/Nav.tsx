@@ -47,7 +47,7 @@ export function Nav() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow] duration-300 ${
-        scrolled ? "bg-canvas/90 shadow-[0_1px_0_rgba(22,43,77,0.08)] backdrop-blur-sm" : "bg-transparent"
+        scrolled ? "bg-canvas/90 shadow-hairline backdrop-blur-sm" : "bg-transparent"
       }`}
     >
       <nav className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-4 md:px-8" aria-label="Navigasi utama">
@@ -80,7 +80,7 @@ export function Nav() {
             href={site.whatsapp.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden min-h-10 items-center rounded-full bg-navy-deep px-5 text-sm font-bold text-ink-inverse transition-colors hover:bg-terracotta sm:inline-flex"
+            className="hidden min-h-10 items-center whitespace-nowrap rounded-full bg-navy-deep px-5 text-sm font-bold text-ink-inverse transition-colors hover:bg-terracotta sm:inline-flex"
           >
             Ngobrol, yuk
           </a>
@@ -121,7 +121,7 @@ export function Nav() {
           rel="noopener noreferrer"
           className="mt-10 inline-flex min-h-12 items-center rounded-full bg-terracotta px-6 font-bold"
         >
-          Chat WhatsApp · {site.whatsapp.display}
+          WhatsApp {site.whatsapp.display}
         </a>
       </div>
     </header>

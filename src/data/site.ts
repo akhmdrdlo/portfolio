@@ -8,7 +8,7 @@ export const site = {
   studio: "Akidooo",
   role: "Desainer Grafis, Video Editor & IT",
   city: "Bandung",
-  url: "https://akidooo.vercel.app",
+  url: "https://akhmadridlo.vercel.app",
   email: "akhmadd432@gmail.com",
   whatsapp: {
     number: WA_NUMBER,
@@ -24,7 +24,7 @@ export const site = {
 export type Social = { label: string; href: string; handle: string };
 
 export const socials: Social[] = [
-  { label: "Instagram", href: "https://www.instagram.com/akhmdrdlo/", handle: "@akhmdrdlo" },
+  { label: "Instagram", href: "https://www.instagram.com/akidooo_/", handle: "@akidooo_" },
   { label: "YouTube", href: "https://www.youtube.com/@arsip-ren", handle: "@arsip-ren" },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/akhmdrdlo/", handle: "in/akhmdrdlo" },
   { label: "Shutterstock", href: "https://www.shutterstock.com/g/Akhmad+Ridlo", handle: "Akhmad Ridlo" },
@@ -42,43 +42,43 @@ export type Milestone = {
 /** Hanya pengalaman yang membentuk sisi visual & kreatif (sumber: CV LinkedIn, Nov 2026). */
 export const journey: Milestone[] = [
   {
-    period: "Sep 2021 – sekarang",
+    period: "Sep 2021 sampai sekarang",
     role: "Freelance Videographer & Graphic Designer",
     place: "Proyek mandiri",
     story: "DoP & editor video profil Teknik Informatika, video profil PT Lemonada, video Program Ketahanan Pangan Kementerian Imigrasi dan Pemasyarakatan RI, sampai iklan komersial.",
   },
   {
-    period: "2023 – 2025",
+    period: "2023 sampai 2025",
     role: "Reporter & Jurnalis Foto",
     place: "LPM Suaka",
     story: "Liputan foto yang paling aku ingat: aksi buruh di Gedung Sate, aksi bela Palestina, dan kebakaran pabrik tekstil di Cibiru. Aku juga mengedit dokumenter untuk kanal YouTube Suaka.",
   },
   {
-    period: "Des 2023 – Jun 2025",
+    period: "Des 2023 sampai Jun 2025",
     role: "Cameraman, Editor → PIC Video Production",
     place: "SAKTI Podcast",
     story: "Awalnya pegang kamera dan edit tiap episode. Setahun kemudian aku memimpin divisi produksi video dan mengecek setiap episode sebelum tayang.",
   },
   {
-    period: "Nov 2024 – Nov 2025",
+    period: "Nov 2024 sampai Nov 2025",
     role: "Ketua",
     place: "Ruang Grafis",
     story: "Mengurus anggota komunitas desain dan mengajar kelas dasar UI/UX.",
   },
   {
-    period: "Mar 2025 – Jan 2026",
+    period: "Mar 2025 sampai Jan 2026",
     role: "Lead of KOMINFO Division",
     place: "HIMATIF UIN SGD Bandung",
     story: "Memegang media sosial dan identitas visual himpunan, dari feed rutin sampai maskot IT Fair XIII.",
   },
   {
-    period: "Sep 2025 – sekarang",
+    period: "Sep 2025 sampai sekarang",
     role: "Creative Director",
     place: "SABIT Community",
     story: "Mengurus kampanye digital, identitas visual, dan materi belajar SABIT.",
   },
   {
-    period: "Nov 2025 – sekarang",
+    period: "Nov 2025 sampai sekarang",
     role: "Business Development IT Support",
     place: "PT Len Industri (Persero)",
     story: "Menganalisis spesifikasi produk dan pesaingnya, lalu menyusunnya jadi presentasi dan proposal tender.",

@@ -7,7 +7,7 @@ import { gsap, useGSAP, MQ } from "@/lib/gsap";
 import { achievements, certifications, publications, techProjects, techStack, type TechProject } from "@/data/tech";
 import { websiteService } from "@/data/rate-card";
 import { waLink } from "@/lib/whatsapp";
-import { RevealSection, Marquee } from "../motion";
+import { RevealSection } from "../motion";
 import { MagneticLink, SectionHeading } from "../ui";
 import { PixelCluster, Sparkle } from "../ornaments";
 
@@ -21,29 +21,15 @@ function ProjectVisual({ p }: { p: TechProject }) {
         width={p.image.w}
         height={p.image.h}
         sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw"
-        className="aspect-[16/10] w-full object-cover object-top transition-transform duration-700 ease-out-expo group-hover:scale-[1.04]"
+        className="aspect-[16/10] w-full object-cover object-top"
       />
     );
   }
   return (
-    <div className="relative flex aspect-[16/10] w-full flex-col bg-navy-deep p-4 font-mono text-[0.72rem] leading-relaxed text-sparkle md:text-xs" aria-hidden="true">
-      <div className="mb-3 flex gap-1.5">
-        <span className="h-2.5 w-2.5 rounded-full bg-terracotta" />
-        <span className="h-2.5 w-2.5 rounded-full bg-cream" />
-        <span className="h-2.5 w-2.5 rounded-full bg-pixel" />
-      </div>
-      <p>
-        <span className="text-ink-inverse/50">$</span> deploy <span className="text-ink-inverse">{p.id}</span>
-      </p>
-      {p.stack.slice(0, 4).map((s) => (
-        <p key={s}>
-          <span className="text-terracotta">✓</span> {s}
-        </p>
-      ))}
-      <p className="mt-auto text-ink-inverse/60">
-        <span className="text-ink-inverse">●</span> online
-      </p>
-      <PixelCluster className="absolute bottom-3 right-3" />
+    <div className="relative flex aspect-[16/10] w-full flex-col justify-between bg-navy-deep p-5" aria-hidden="true">
+      <span className="display text-5xl !text-ink-inverse">{p.title}</span>
+      <span className="text-sm text-sparkle">{p.stack.slice(0, 3).join(", ")}</span>
+      <PixelCluster className="absolute right-4 top-4" />
     </div>
   );
 }
@@ -55,8 +41,8 @@ function ProjectCard({ p }: { p: TechProject }) {
         <ProjectVisual p={p} />
       </div>
       <div className="flex flex-1 flex-col gap-3 p-5">
-        <p className="eyebrow text-terracotta">{p.kind}</p>
         <h3 className="display text-3xl">{p.title}</h3>
+        <p className="-mt-2 text-sm font-semibold text-terracotta">{p.kind}</p>
         <p className="text-sm leading-relaxed text-ink-body">{p.summary}</p>
         <p className="flex gap-2 text-sm font-semibold text-navy">
           <Sparkle className="mt-1 h-3 w-3 shrink-0 text-terracotta" />
@@ -115,13 +101,11 @@ export function Tech() {
         {/* Intro: current job */}
         <div className="grid gap-10 md:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] md:items-end">
           <SectionHeading
-            index="06"
-            eyebrow="Sisi teknik"
             title={
               <>
                 Kerja di IT,
                 <br />
-                <span className="text-terracotta">ngoding juga.</span>
+                ngoding juga.
               </>
             }
           />
@@ -160,7 +144,7 @@ export function Tech() {
         {/* Projects */}
         <div className="mt-24 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <h3 className="display text-[clamp(2rem,4.5vw,3.4rem)]" data-reveal-heading>
-            Proyek <span className="text-terracotta">software</span>
+            Proyek software
           </h3>
           <p className="max-w-sm text-sm text-navy-muted" data-reveal>
             Dari dashboard internal PT Len sampai aplikasi untuk kampus dan UMKM.
@@ -189,7 +173,7 @@ export function Tech() {
           <h3 className="display text-[clamp(2rem,4.5vw,3.4rem)]" data-reveal-heading>
             Publikasi
             <br />
-            <span className="text-terracotta">ilmiah</span>
+            ilmiah
           </h3>
           <ol className="flex flex-col divide-y-2 divide-navy-deep/10 border-y-2 border-navy-deep/10">
             {publications.map((pub, i) => (
@@ -222,7 +206,7 @@ export function Tech() {
                 className="relative flex w-[250px] shrink-0 snap-start flex-col gap-3 border-4 border-surface bg-surface p-5 shadow-sticker md:w-[280px]"
                 style={{ rotate: `${i % 2 ? 1.2 : -1.2}deg` }}
               >
-                <span className="absolute -top-3 right-4 bg-cream px-2 py-0.5 text-[0.65rem] font-bold uppercase tracking-wider text-ink shadow-sm">{c.date}</span>
+                <span className="absolute -top-3 right-4 bg-cream px-2 py-0.5 text-xs font-bold text-ink shadow-sm">{c.date}</span>
                 <BadgeCheck className={i === 0 ? "text-terracotta" : "text-navy"} size={28} />
                 <span className="font-bold leading-snug text-ink">{c.name}</span>
                 <span className="mt-auto text-sm text-navy-muted">{c.issuer}</span>
@@ -235,13 +219,9 @@ export function Tech() {
       {/* Website CTA */}
       <div className="relative mx-auto mt-24 max-w-[1440px] px-4 md:px-8">
         <div className="relative overflow-clip bg-navy-deep px-6 py-10 text-ink-inverse md:px-12 md:py-14" data-reveal>
-          <Marquee items={["Landing page", "Company profile", "Sistem informasi", "Dashboard", "Portofolio"]} inverse className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 opacity-[0.07]" />
           <div className="relative grid gap-8 md:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] md:items-center">
             <div>
-              <p className="eyebrow mb-3 text-sparkle">Butuh website?</p>
-              <p className="display text-[clamp(2.2rem,5vw,4rem)] !text-ink-inverse">
-                Ceritain dulu, <span className="text-terracotta">harga menyusul.</span>
-              </p>
+              <h3 className="display text-[clamp(2.2rem,5vw,4rem)] !text-ink-inverse">Butuh website? Ceritain dulu, harga menyusul.</h3>
               <p className="mt-4 max-w-xl text-ink-inverse/80">
                 Tiap website beda kompleksitasnya, jadi aku nggak pasang harga tetap. Kirim kebutuhanmu, nanti aku bantu susun scope dan estimasinya.
               </p>

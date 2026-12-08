@@ -4,7 +4,7 @@
  *
  * Aturan:
  * - `price` selalu harga terendah (dipakai estimator).
- * - `priceMax` diisi bila harga berupa rentang (mis. 75–100rb).
+ * - `priceMax` diisi bila harga berupa rentang (mis. 75-100rb).
  * - `startFrom` = harga "mulai dari", final menyesuaikan brief.
  */
 
@@ -45,7 +45,7 @@ export const rateCard: RateCategory[] = [
       { id: "kupon", name: "Kupon / Voucher / Stiker", note: "Tata letak simpel, langsung siap cetak", price: 40_000, unit: "desain" },
       { id: "flyer", name: "Flyer / Poster Simpel", note: "Pengumuman atau katalog 1 sisi", price: 50_000, unit: "desain" },
       { id: "banner", name: "Banner / Spanduk / X-Banner", note: "File resolusi tinggi, aman untuk cetak besar", price: 75_000, unit: "desain" },
-      { id: "kartu-nama", name: "Kartu Nama", note: "1–2 sisi, bikin kesan pertama lebih profesional", price: 100_000, unit: "desain" },
+      { id: "kartu-nama", name: "Kartu Nama", note: "1-2 sisi, bikin kesan pertama lebih profesional", price: 100_000, unit: "desain" },
     ],
   },
   {
@@ -57,8 +57,8 @@ export const rateCard: RateCategory[] = [
     pitch: "Satu cerita dibagi jadi beberapa slide, biar orang betah geser sampai habis.",
     footnote: "Mau rutin posting? Ambil paket, lebih hemat dibanding pesan satuan.",
     items: [
-      { id: "carousel-3-5", name: "Carousel 3–5 Slide", note: "Visual geser yang menyambung", price: 100_000, unit: "konten" },
-      { id: "carousel-6-8", name: "Carousel 6–8 Slide", note: "Untuk infografis atau materi padat", price: 150_000, unit: "konten" },
+      { id: "carousel-3-5", name: "Carousel 3-5 Slide", note: "Visual geser yang menyambung", price: 100_000, unit: "konten" },
+      { id: "carousel-6-8", name: "Carousel 6-8 Slide", note: "Untuk infografis atau materi padat", price: 150_000, unit: "konten" },
       { id: "tambah-slide", name: "Tambah Slide", note: "Per slide tambahan berikutnya", price: 25_000, unit: "slide" },
       { id: "paket-10-feed", name: "Paket 10 Feed Simpel", note: "Hemat untuk konten rutin", price: 300_000, unit: "paket" },
       { id: "paket-12-konten", name: "Paket 12 Konten Sosmed", note: "9 feed simpel + 3 carousel", price: 500_000, unit: "paket" },
@@ -95,8 +95,8 @@ export const rateCard: RateCategory[] = [
       { id: "edit-simpel", name: "Edit Video Simpel (≤ 60 dtk)", note: "Potong-gabung klip + musik", price: 50_000, unit: "video" },
       { id: "reels", name: "Reels / TikTok / Shorts", note: "Lengkap dengan subtitle, transisi & SFX", price: 75_000, priceMax: 100_000, unit: "video" },
       { id: "paket-10-reels", name: "Paket 10 Reels / TikTok", note: "Hemat untuk stok konten sebulan", price: 650_000, unit: "paket" },
-      { id: "youtube", name: "YouTube / Podcast", note: "Durasi 5–10 menit", price: 150_000, priceMax: 250_000, unit: "video" },
-      { id: "video-compro", name: "Video Company Profile", note: "Durasi 1–3 menit + voice over", price: 300_000, priceMax: 500_000, unit: "video" },
+      { id: "youtube", name: "YouTube / Podcast", note: "Durasi 5-10 menit", price: 150_000, priceMax: 250_000, unit: "video" },
+      { id: "video-compro", name: "Video Company Profile", note: "Durasi 1-3 menit + voice over", price: 300_000, priceMax: 500_000, unit: "video" },
       { id: "bumper", name: "Bumper Logo", note: "Intro logo animasi singkat", price: 100_000, unit: "video" },
       { id: "motion-2d", name: "Motion 2D", note: "Animasi motion 2D sesuai naskah", price: 150_000, startFrom: true, unit: "video" },
     ],
@@ -119,16 +119,16 @@ export function formatRupiah(value: number): string {
   return `Rp ${value.toLocaleString("id-ID")}`;
 }
 
-/** Label harga lengkap untuk display, mis. "RP 75–100RB", "MULAI RP 150RB". */
+/** Label harga lengkap untuk display, mis. "RP 75-100RB", "MULAI RP 150RB". */
 export function priceLabel(item: RateItem): string {
-  if (item.priceMax) return `Rp ${Math.round(item.price / 1000)}–${shortRupiah(item.priceMax)}`;
+  if (item.priceMax) return `Rp ${Math.round(item.price / 1000)}-${shortRupiah(item.priceMax)}`;
   return `${item.startFrom ? "Mulai " : ""}Rp ${shortRupiah(item.price)}`;
 }
 
 export function categoryRange(category: RateCategory): string {
   const lows = category.items.map((i) => i.price);
   const highs = category.items.map((i) => i.priceMax ?? i.price);
-  return `Rp ${shortRupiah(Math.min(...lows))} – ${shortRupiah(Math.max(...highs))}`;
+  return `Rp ${shortRupiah(Math.min(...lows))} s.d. ${shortRupiah(Math.max(...highs))}`;
 }
 
 /**

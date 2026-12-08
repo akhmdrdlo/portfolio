@@ -108,7 +108,7 @@ export function StickerCard({
         />
       </div>
       {tag ? (
-        <figcaption className="eyebrow absolute -top-3 left-3 bg-surface px-2.5 py-1 text-[0.65rem] text-ink shadow-[0_4px_10px_-4px_rgba(22,43,77,0.35)] transition-transform duration-300 group-hover/sticker:-translate-y-1">
+        <figcaption className="eyebrow absolute -top-3 left-3 bg-surface px-2.5 py-1 text-xs text-ink shadow-tag transition-transform duration-300 group-hover/sticker:-translate-y-1">
           {tag}
         </figcaption>
       ) : null}
@@ -116,27 +116,18 @@ export function StickerCard({
   );
 }
 
-/** Section heading: eyebrow index + display title with masked line reveal hooks. */
+/** Section heading: the heading names its own subject; no label above it (Hallmark 54). */
 export function SectionHeading({
-  index,
-  eyebrow,
   title,
   className = "",
   inverse = false,
 }: {
-  index: string;
-  eyebrow: string;
   title: ReactNode;
   className?: string;
   inverse?: boolean;
 }) {
   return (
     <header className={className}>
-      <p className={`eyebrow mb-4 flex items-center gap-3 ${inverse ? "text-sparkle" : "text-navy-muted"}`}>
-        <span className={`display text-base ${inverse ? "text-ink-inverse" : "text-terracotta"}`}>{index}</span>
-        <span aria-hidden="true" className="h-px w-8 bg-current" />
-        {eyebrow}
-      </p>
       <h2 className={`display text-h2 ${inverse ? "!text-ink-inverse" : ""}`} data-reveal-heading>
         {title}
       </h2>

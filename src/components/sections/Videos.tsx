@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import { Play } from "lucide-react";
-import { videos, videoCategories, type Video } from "@/data/portfolio";
+import { reels, videos, videoCategories, type Video } from "@/data/portfolio";
 import { RevealSection, Marquee } from "../motion";
 import { SectionHeading } from "../ui";
 import { Modal } from "../Modal";
@@ -44,7 +44,7 @@ function Thumb({ video, priority }: { video: Video; priority?: boolean }) {
       fill
       priority={priority}
       sizes="(min-width: 768px) 45vw, 100vw"
-      className="object-cover transition-transform duration-700 ease-out-expo group-hover:scale-105"
+      className="object-cover"
       onError={() => setFailed(true)}
     />
   ) : (
@@ -56,7 +56,7 @@ function Thumb({ video, priority }: { video: Video; priority?: boolean }) {
       unoptimized
       referrerPolicy="no-referrer"
       sizes="(min-width: 768px) 45vw, 100vw"
-      className="object-cover transition-transform duration-700 ease-out-expo group-hover:scale-105"
+      className="object-cover"
       onError={() => setFailed(true)}
     />
   );
@@ -77,8 +77,8 @@ function VideoCard({ v, onPlay, big = false }: { v: Video; onPlay: (v: Video) =>
         </span>
         {big ? (
           <span className="absolute bottom-0 left-0 right-20 p-4 md:p-6">
-            <span className="eyebrow block text-sparkle">Unggulan · {v.year}</span>
-            <span className="display mt-1 block text-3xl !text-ink-inverse md:text-5xl">{v.title}</span>
+            <span className="display block text-3xl !text-ink-inverse md:text-5xl">{v.title}</span>
+            <span className="mt-1 block text-sm text-sparkle">Unggulan, {v.year}</span>
           </span>
         ) : null}
       </span>
@@ -98,14 +98,14 @@ export function Videos() {
   const [active, setActive] = useState<Video | null>(null);
 
   return (
-    <RevealSection id="video" className="relative overflow-clip py-28 text-ink-inverse md:py-40" ariaLabel="Video dan motion">
+    <RevealSection id="video" className="relative overflow-clip on-dark py-28 text-ink-inverse md:py-40" ariaLabel="Video dan motion">
       <div className="absolute inset-0 bg-navy-deep diagonal-cut" aria-hidden="true" />
       <div className="relative">
         <Marquee items={["After movie", "Cinematic", "Motion graphic", "Bumper", "Iklan", "Video profil"]} inverse className="mb-16 opacity-90" />
 
         <div className="mx-auto max-w-[1440px] px-4 md:px-8">
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-            <SectionHeading index="03" eyebrow="Video & motion" inverse title={<>Biar ceritamu<br />bergerak.</>} />
+            <SectionHeading inverse title={<>Biar ceritamu<br />bergerak.</>} />
             <div className="flex flex-col gap-4 md:items-end" data-reveal>
               <p className="max-w-sm text-ink-inverse/80 md:text-right">Kirim rekaman mentahnya, nanti aku edit. Klik video untuk putar.</p>
               <ul className="flex flex-wrap gap-2">
@@ -127,15 +127,9 @@ export function Videos() {
             return (
               <section key={c.id} id={`video-${c.id}`} aria-label={c.label} className="mt-20 scroll-mt-24 md:mt-28">
                 <div className="mb-8 grid gap-4 border-t-2 border-ink-inverse/15 pt-8 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:items-end">
-                  <div className="flex items-start gap-4">
-                    <span className="display text-6xl text-terracotta md:text-7xl">{c.index}</span>
-                    <div>
-                      <p className="eyebrow text-sparkle">{c.label}</p>
-                      <h3 className="display mt-2 text-[clamp(1.8rem,3.6vw,3rem)] !text-ink-inverse" data-reveal-heading>
-                        {c.title}
-                      </h3>
-                    </div>
-                  </div>
+                  <h3 className="display text-[clamp(1.8rem,3.6vw,3rem)] !text-ink-inverse" data-reveal-heading>
+                    {c.label}
+                  </h3>
                   <p className="max-w-md text-ink-inverse/75 md:justify-self-end" data-reveal>
                     {c.pitch} <span className="font-semibold text-ink-inverse">{list.length} video.</span>
                   </p>
@@ -163,6 +157,39 @@ export function Videos() {
               </section>
             );
           })}
+
+          <section id="video-reels" aria-label="Reels Instagram" className="mt-20 scroll-mt-24 md:mt-28">
+            <div className="mb-8 grid gap-4 border-t-2 border-ink-inverse/15 pt-8 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:items-end">
+              <h3 className="display text-[clamp(1.8rem,3.6vw,3rem)] !text-ink-inverse" data-reveal-heading>
+                Reels di Instagram
+              </h3>
+              <p className="max-w-md text-ink-inverse/75 md:justify-self-end" data-reveal>
+                Seri #vidimensity dan konten pribadi: speed ramp, low shutter, timelapse. Ketuk untuk membuka di Instagram.
+              </p>
+            </div>
+            <div className="-mx-4 overflow-x-auto px-4 [scrollbar-width:none] md:mx-0 md:px-0">
+              <ul className="flex w-max snap-x snap-mandatory gap-4 md:gap-6">
+                {reels.map((r) => (
+                  <li key={r.id} className="w-[46vw] max-w-[220px] shrink-0 snap-start">
+                    <a
+                      href={r.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-cursor="Play"
+                      className="group block"
+                      aria-label={`Buka reel ${r.title} di Instagram`}
+                    >
+                      <span className="relative block aspect-[9/16] overflow-hidden border-4 border-surface bg-navy shadow-sticker transition-transform duration-300 group-hover:-translate-y-1">
+                        <Image src={r.image.src} alt="" fill sizes="220px" className="object-cover" />
+                      </span>
+                      <span className="mt-3 block text-sm font-bold">{r.title}</span>
+                      <span className="block text-xs text-ink-inverse/65">{r.note}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
 
           <p className="mt-14 flex items-center gap-2 text-sm text-ink-inverse/70" data-reveal>
             <Sparkle className="h-3 w-3 text-sparkle" /> Semua video dikirim dalam MP4 Full HD 1080p, siap langsung diunggah.

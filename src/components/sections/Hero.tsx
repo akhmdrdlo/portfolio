@@ -100,26 +100,16 @@ export function Hero() {
       {/* Showreel background: silent loop at the very back, tinted to canvas so the name stays legible */}
       <div aria-hidden="true" className="absolute inset-0 z-0 overflow-clip">
         <div data-hero-video className="absolute inset-[-6%_0_-6%_0]">
-          <LoopVideo src="/video/showreel-hero.mp4" poster="/video/showreel-hero.webp" className="h-full w-full scale-110 object-cover blur-md" />
+          <LoopVideo src="/video/showreel-hero.mp4" poster="/video/showreel-hero.webp" className="h-full w-full scale-110 object-cover opacity-50 blur-lg" />
         </div>
         <div className="absolute inset-0 bg-canvas/70" />
         <div className="absolute inset-0 bg-gradient-to-b from-canvas/50 via-transparent to-canvas/60" />
       </div>
 
-      {/* Meta row */}
-      <div className="relative z-30 mx-auto flex w-full max-w-[1440px] items-center justify-between px-4 pt-4 md:px-8">
-        <p data-hero-fade className="eyebrow flex items-center gap-2 text-navy-muted">
-          <Sparkle className="h-3 w-3 text-terracotta" />
-          {site.role}
-        </p>
-        <p data-hero-fade className="eyebrow hidden text-navy-muted sm:block">
-          {site.city}, Indonesia
-        </p>
-      </div>
 
       {/* Stage: name (back) → portrait (mid) → stickers (front) */}
       <div className="relative min-h-[54svh] flex-1 md:min-h-[70svh]">
-        <h1 data-hero-name className="absolute inset-x-0 top-[2%] z-0 select-none text-center md:top-[4%]">
+        <h1 data-hero-name className="absolute inset-x-0 top-[2%] z-0 mx-auto max-w-[1520px] select-none text-center md:top-[4%]">
           <span className="sr-only">{site.name}, {site.role} dari {site.city}</span>
           <span aria-hidden="true" className="display block text-[clamp(4rem,20vw,15rem)] leading-[0.86]">
             <span className="line-mask">
@@ -151,7 +141,7 @@ export function Hero() {
               priority
               quality={85}
               sizes="(min-width: 768px) 45vh, 60vw"
-              className="object-contain object-bottom drop-shadow-[0_24px_40px_rgba(22,43,77,0.25)]"
+              className="object-contain object-bottom drop-shadow-cutout"
             />
           </div>
         </div>
@@ -166,7 +156,7 @@ export function Hero() {
                   width={work.image.w}
                   height={work.image.h}
                   sizes="13vw"
-                  className="h-auto w-full drop-shadow-[0_14px_18px_rgba(22,43,77,0.3)]"
+                  className="h-auto w-full drop-shadow-float"
                   style={{ rotate: `${tilt}deg` }}
                 />
               ) : (
@@ -178,7 +168,7 @@ export function Hero() {
       </div>
 
       {/* Diagonal navy band */}
-      <div className="relative z-30 -mt-14 bg-navy-deep text-ink-inverse md:-mt-20" style={{ clipPath: "polygon(0 22%, 100% 0, 100% 100%, 0 100%)" }}>
+      <div className="relative z-30 -mt-14 bg-navy-deep text-ink-inverse on-dark md:-mt-20" style={{ clipPath: "polygon(0 22%, 100% 0, 100% 100%, 0 100%)" }}>
         <div className="mx-auto grid max-w-[1440px] gap-5 px-4 pb-7 pt-14 md:grid-cols-[1.4fr_1fr] md:items-end md:px-8 md:pb-10 md:pt-24">
           <p data-hero-fade className="max-w-xl text-[0.95rem] leading-relaxed text-ink-inverse/90 sm:text-lg md:text-xl">
             {site.intro}

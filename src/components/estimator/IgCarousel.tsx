@@ -84,7 +84,7 @@ export function IgCarousel({ slides }: { slides: Work[] }) {
                 aria-selected={i === index}
                 aria-label={`Slide ${i + 1}`}
                 onClick={() => go(i)}
-                className={`h-1.5 rounded-full transition-[width,background-color] duration-300 ${i === index ? "w-4 bg-navy" : "w-1.5 bg-sparkle"}`}
+                className={`h-1.5 rounded-full transition-colors duration-300 ${i === index ? "w-4 bg-navy" : "w-1.5 bg-sparkle"}`}
               />
             ))}
           </div>

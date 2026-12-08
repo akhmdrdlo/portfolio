@@ -97,13 +97,13 @@ function DrawnStage() {
     <div ref={stage} className="relative h-[100svh] overflow-clip bg-cream/60">
       <div className="mx-auto grid h-full max-w-[1440px] grid-cols-[minmax(0,4fr)_minmax(0,8fr)] items-center gap-10 px-8">
         <div className="flex flex-col gap-8">
-          <SectionHeading index="05" eyebrow="Perjalanan" title={<>Dari kamera<br />ke <span className="text-terracotta">timeline.</span></>} />
+          <SectionHeading title={<>Dari kamera<br />ke timeline.</>} />
           <p className="eyebrow flex items-baseline gap-3 text-navy-muted" aria-live="off">
             Tahun <span data-year className="display text-6xl tabular-nums text-terracotta">{YEARS[0]}</span>
           </p>
           <div className="min-h-[220px]" aria-live="polite">
-            <p className="eyebrow text-terracotta">{m.period}</p>
-            <h3 className="display mt-2 text-4xl">{m.role}</h3>
+            <h3 className="display text-4xl">{m.role}</h3>
+            <p className="mt-2 text-sm font-semibold text-terracotta">{m.period}</p>
             <p className="mt-1 font-semibold text-navy-muted">{m.place}</p>
             <p className="mt-3 max-w-md leading-relaxed text-ink-body">{m.story}</p>
           </div>
@@ -152,7 +152,7 @@ function JourneyList() {
     <RevealSection className="relative overflow-clip bg-cream/60 py-24" ariaLabel="Perjalanan">
       <div className="mx-auto grid max-w-[1440px] gap-14 px-4 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:px-8">
         <div>
-          <SectionHeading index="05" eyebrow="Perjalanan" title={<>Dari kamera<br />ke <span className="text-terracotta">timeline.</span></>} />
+          <SectionHeading title={<>Dari kamera<br />ke timeline.</>} />
           <p className="mt-6 max-w-sm text-ink-body" data-reveal>
             Organisasi dan kerjaan yang paling banyak ngajarin aku soal desain dan video.
           </p>
@@ -162,8 +162,8 @@ function JourneyList() {
           {journey.map((m) => (
             <li key={m.role} data-reveal className="relative pb-12 pl-10 last:pb-0">
               <span aria-hidden="true" className="absolute left-0 top-1.5 h-4 w-4 rotate-45 border-2 border-navy-deep bg-canvas" />
-              <p className="eyebrow text-terracotta">{m.period}</p>
-              <h3 className="display mt-2 text-3xl">{m.role}</h3>
+              <h3 className="display text-3xl">{m.role}</h3>
+              <p className="mt-2 text-sm font-semibold text-terracotta">{m.period}</p>
               <p className="mt-1 font-semibold text-navy-muted">{m.place}</p>
               <p className="mt-3 max-w-xl leading-relaxed text-ink-body">{m.story}</p>
             </li>

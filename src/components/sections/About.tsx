@@ -47,11 +47,6 @@ export function About() {
       <div className="mx-auto grid max-w-[1440px] gap-14 px-4 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-20 md:px-8">
         {/* Portrait column */}
         <div className="relative mx-auto w-full max-w-sm md:mx-0">
-          <p className="eyebrow mb-6 flex items-center gap-3 text-navy-muted" data-reveal>
-            <span className="display text-base text-terracotta">01</span>
-            <span aria-hidden="true" className="h-px w-8 bg-current" />
-            Kenalan dulu
-          </p>
           <div className="relative pb-6 pr-10">
             {/* Back polaroid: real photo */}
             <div data-speed="1.1" className="absolute -right-2 top-10 w-[48%] rotate-[6deg] md:-right-6">
@@ -86,7 +81,7 @@ export function About() {
           <h2 className="display text-h2" data-reveal-heading>
             Otak teknik,
             <br />
-            <span className="text-terracotta">tangan visual.</span>
+            tangan visual.
           </h2>
 
           <ScrubText text={manifesto} />

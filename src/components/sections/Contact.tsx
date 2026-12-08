@@ -24,21 +24,16 @@ export function Contact() {
 
   return (
     <>
-      <RevealSection id="kontak" className="relative overflow-clip pb-16 pt-32 text-ink-inverse md:pb-24 md:pt-44" ariaLabel="Kontak">
+      <RevealSection id="kontak" className="relative overflow-clip on-dark pb-16 pt-32 text-ink-inverse md:pb-24 md:pt-44" ariaLabel="Kontak">
         <div className="absolute inset-0 bg-navy-deep diagonal-cut-reverse" aria-hidden="true" />
         <PixelCluster className="absolute left-6 top-24 md:left-12" pattern={[[0, 0, 1], [1, 0, 2], [1, 1, 1], [2, 1, 2]]} />
 
         <div className="relative mx-auto grid max-w-[1440px] gap-14 px-4 md:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] md:items-center md:px-8">
           <div>
-            <p className="eyebrow mb-6 flex items-center gap-3 text-sparkle" data-reveal>
-              <span className="display text-base !text-ink-inverse">08</span>
-              <span aria-hidden="true" className="h-px w-8 bg-current" />
-              Kontak
-            </p>
             <h2 className="display text-[clamp(3.4rem,11vw,10rem)] !text-ink-inverse" data-reveal-heading>
               Yuk,
               <br />
-              ngobrol <span className="text-terracotta">dulu!</span>
+              ngobrol dulu!
             </h2>
             <p className="mt-8 max-w-lg text-lg text-ink-inverse/85" data-reveal>
               Mau konsultasi konsep dulu atau langsung pesan paket? Dua-duanya boleh, chat aja.
@@ -49,7 +44,7 @@ export function Contact() {
                 <span className="flex items-center gap-3">
                   <MessageCircle size={22} />
                   <span className="text-left">
-                    <span className="block text-xs font-semibold uppercase tracking-wider opacity-80">WhatsApp</span>
+                    <span className="block text-sm font-semibold opacity-80">WhatsApp</span>
                     <span className="block text-lg">{site.whatsapp.display}</span>
                   </span>
                 </span>
@@ -64,7 +59,7 @@ export function Contact() {
                 <span className="flex min-w-0 items-center gap-3">
                   <Mail size={22} className="shrink-0" />
                   <span className="min-w-0">
-                    <span className="block text-xs font-semibold uppercase tracking-wider text-sparkle">{copied ? "Tersalin!" : "Email"}</span>
+                    <span className="block text-sm font-semibold text-sparkle">{copied ? "Tersalin!" : "Email"}</span>
                     <span className="block truncate text-lg font-bold">{site.email}</span>
                   </span>
                 </span>
@@ -79,7 +74,7 @@ export function Contact() {
                 <Image src="/me/ridlo-avatar.webp" alt={`Ilustrasi ${site.name}`} fill sizes="300px" className="object-cover" />
               </div>
             </div>
-            <p className="display absolute -bottom-6 -left-6 rotate-[-6deg] bg-terracotta px-4 py-2 text-4xl !text-ink-inverse shadow-sticker-lift">Siap bantu!</p>
+            <p className="display absolute -bottom-6 -left-6 rotate-[-6deg] bg-terracotta px-5 py-4 text-4xl !text-ink-inverse shadow-sticker-lift">Siap bantu!</p>
             <span data-spin className="absolute -right-4 -top-4 text-sparkle">
               <Sparkle className="h-10 w-10" />
             </span>

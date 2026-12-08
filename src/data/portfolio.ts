@@ -38,6 +38,43 @@ export type Work = {
 
 export const works: Work[] = [
   {
+    id: "ig-infrastruktur-tol",
+    title: "Infrastruktur Berkelanjutan",
+    client: "Nusantara Infrastructure",
+    category: "sosmed",
+    tag: "Poster ilustrasi",
+    summary: "Poster ilustrasi sektor jalan tol, dari truk logistik sampai rute menuju IKN.",
+    image: { src: "/ig/C-eMvrlz-6A.webp", w: 900, h: 1125 },
+    featured: true,
+  },
+  {
+    id: "ig-it-fair-xplore",
+    title: "Xplore Your Future",
+    client: "IT Fair XIII",
+    category: "sosmed",
+    tag: "Poster acara",
+    summary: "Poster workshop dan kompetisi IT Fair XIII.",
+    image: { src: "/ig/C29G51IJg_E.webp", w: 900, h: 900 },
+  },
+  {
+    id: "ig-pameran-hitam-putih",
+    title: "Pameran Hitam-Putih",
+    client: "Creative Instafeed",
+    category: "sosmed",
+    tag: "Carousel",
+    summary: "Carousel liputan pameran di Grey Art Gallery, Jalan Braga.",
+    image: { src: "/ig/CpZMvr3LLUS.webp", w: 900, h: 1125 },
+  },
+  {
+    id: "ig-pasar-gede-bage",
+    title: "Menilik Pasar Gede Bage",
+    client: "Creative Instafeed",
+    category: "sosmed",
+    tag: "Carousel",
+    summary: "Carousel cerita foto tentang Pasar Gede Bage.",
+    image: { src: "/ig/CqH9bUuLG2L.webp", w: 900, h: 1125 },
+  },
+  {
     id: "nyetor-sewa-motor",
     title: "Nyewa Motor 24 Jam",
     client: "Nyetor",
@@ -467,6 +504,22 @@ export const videos: Video[] = [
     featured: true,
     source: { kind: "drive", fileId: "1XPsmjrs5zvYtPwSmo73c036ZGYwlgf-M" },
   },
+];
+
+export type Reel = { id: string; title: string; note: string; url: string; image: Media };
+
+/** Reels dari Instagram @akidooo_ (seri #vidimensity dan lainnya). Thumbnail disimpan lokal. */
+export const reels: Reel[] = [
+  { id: "speedramp-jakarta", title: "Speedramp on Jakarta", note: "Vidimensity, speed ramping", url: "https://www.instagram.com/akidooo_/reel/C-l7K5BTiet/", image: { src: "/ig/C-l7K5BTiet.webp", w: 540, h: 960 } },
+  { id: "low-shutter-braga", title: "Low Shutter Frame", note: "Vidimensity, Braga malam hari", url: "https://www.instagram.com/akidooo_/reel/DE8xyDVT6RH/", image: { src: "/ig/DE8xyDVT6RH.webp", w: 612, h: 1088 } },
+  { id: "chillin-itb", title: "Chillin' at ITB", note: "Vidimensity, speed ramp", url: "https://www.instagram.com/akidooo_/reel/DEqtv0uzDEJ/", image: { src: "/ig/DEqtv0uzDEJ.webp", w: 540, h: 960 } },
+  { id: "informatics-new-generation", title: "Informatics New Generation", note: "PBAK 2024, Teknik Informatika", url: "https://www.instagram.com/akidooo_/reel/C_UsLdiMFGL/", image: { src: "/ig/C_UsLdiMFGL.webp", w: 900, h: 1600 } },
+  { id: "devfest-2024", title: "A Day in DevFest 2024", note: "Vidimensity, GDG Bandung", url: "https://www.instagram.com/akidooo_/reel/DDTOIVRPBiv/", image: { src: "/ig/DDTOIVRPBiv.webp", w: 540, h: 960 } },
+  { id: "juara-gcp", title: "#JuaraGCP", note: "Reel kampanye Google Cloud", url: "https://www.instagram.com/akidooo_/reel/DF7G8-ggEDj/", image: { src: "/ig/DF7G8-ggEDj.webp", w: 900, h: 1600 } },
+  { id: "through-jakarta", title: "Through Jakarta", note: "Music video pertama dengan lirik", url: "https://www.instagram.com/akidooo_/reel/C-zzONENmQd/", image: { src: "/ig/C-zzONENmQd.webp", w: 540, h: 960 } },
+  { id: "romantisasi-kepulangan", title: "Romantisasi Kepulangan", note: "Vlog perjalanan Jakarta", url: "https://www.instagram.com/akidooo_/reel/DC3IAurJgc2/", image: { src: "/ig/DC3IAurJgc2.webp", w: 540, h: 960 } },
+  { id: "a-message-for-you", title: "A Message for You", note: "Vidimensity, penutup 2024", url: "https://www.instagram.com/akidooo_/reel/DEJQ0JdTQgu/", image: { src: "/ig/DEJQ0JdTQgu.webp", w: 540, h: 960 } },
+  { id: "sunrise-timelapse", title: "Sunrise Timelapse", note: "Direkam dengan Redmi 9T", url: "https://www.instagram.com/akidooo_/reel/Ci7ciU4D8qL/", image: { src: "/ig/Ci7ciU4D8qL.webp", w: 540, h: 960 } },
 ];
 
 export type Photo = { id: string; title: string; caption: string; image: Media };

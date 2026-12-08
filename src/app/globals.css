@@ -1,9 +1,14 @@
+/* Hallmark · v2 · redesign: full · theme: brand (Akidooo navy and terracotta, Anton + Plus Jakarta Sans) · genre: editorial · job: hire · shape: portfolio long scroll · hero: Stage, the name behind the portrait · nav: wordmark, five section links and one WhatsApp action, kept because the page is one long scroll · footer: marquee band, wordmark, CV and replay · signature: the showreel that zooms to full screen · surface: tinted · copy: Indonesian, the owner's voice */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V3 · weakest: V, the section order is the owner's story and stays; every section now opens on its own heading with a change of paper instead of a label */
+/* Hallmark · waive 47c · one Instagram post frame with real slides inside · Carousel & Paket Sosmed: satu cerita dibagi jadi beberapa slide, the frame shows it swiping */
+/* Hallmark · waive 39b · the tall controls are whole artwork and video cards, each one button opening its lightbox · Karya and Video cards open the work at full size */
+/* Hallmark · dismissed 81 · the six washes are Google Drive thumbnails the headless check could not fetch; in a browser they load, with a sparkle fallback */
 @import "tailwindcss";
 
 /* ───────────── Brandkit tokens (docs/BRANDKIT.md) ───────────── */
 :root {
   --bg-canvas: #eef4fb;
-  --bg-surface: #ffffff;
+  --bg-surface: #fcfdff;
   --bg-sky-panel: #c6dbf0;
 
   --navy-primary: #223f6d;
@@ -17,12 +22,17 @@
 
   --ink-primary: #162b4d;
   --ink-body: #334155;
-  --ink-inverse: #f8fafc;
+  --ink-inverse: #f6f9fd;
 
   --shadow-sticker: 0 12px 24px -8px rgba(22, 43, 77, 0.25);
   --shadow-sticker-lift: 0 22px 36px -12px rgba(22, 43, 77, 0.35);
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --shadow-hairline: 0 1px 0 rgba(22, 43, 77, 0.08);
+  --shadow-tag: 0 4px 10px -4px rgba(22, 43, 77, 0.35);
+  --drop-cutout: 0 24px 40px rgba(22, 43, 77, 0.25);
+  --drop-float: 0 14px 18px rgba(22, 43, 77, 0.3);
 }
 
 @theme inline {
@@ -45,11 +55,16 @@
 
   --shadow-sticker: var(--shadow-sticker);
   --shadow-sticker-lift: var(--shadow-sticker-lift);
+  --shadow-hairline: var(--shadow-hairline);
+  --shadow-tag: var(--shadow-tag);
+  --drop-shadow-cutout: var(--drop-cutout);
+  --drop-shadow-float: var(--drop-float);
   --ease-out-expo: var(--ease-out-expo);
 }
 
 /* ───────────── Base ───────────── */
 html {
+  overflow-x: clip;
   background: var(--bg-canvas);
   color: var(--ink-body);
   -webkit-text-size-adjust: 100%;
@@ -72,9 +87,13 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--terracotta);
+  outline: 3px solid var(--terracotta);
   outline-offset: 3px;
   border-radius: 2px;
+}
+/* On navy bands the ring switches to cream so it keeps 3:1 against the dark. */
+.on-dark :focus-visible {
+  outline-color: var(--cream-warm);
 }
 
 /* Lenis */
@@ -95,8 +114,11 @@ html.lenis body {
   font-weight: 400;
   text-transform: uppercase;
   letter-spacing: -0.01em;
-  line-height: 0.95;
+  line-height: 1.02;
   color: var(--ink-primary);
+  overflow-wrap: break-word;
+  min-width: 0;
+  text-wrap: balance;
 }
 
 @utility text-hero {
@@ -107,12 +129,13 @@ html.lenis body {
   font-size: clamp(2.6rem, 7vw, 5.6rem);
 }
 
+/* Small label in the body face: sentence case, untracked (used for captions, tags and meta, never above a heading). */
 @utility eyebrow {
   font-family: var(--font-sans);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 /* Masked line reveal: wrap each line in .line-mask > .line-inner */
@@ -150,8 +173,15 @@ html.lenis body {
 html[data-loaded] [data-preloader] {
   display: none;
 }
-html:not([data-loaded]) body {
-  overflow: hidden;
+/* If the preloader script never runs, the overlay still steps aside after 4s. */
+[data-preloader] {
+  animation: preloader-release 0s 4s forwards;
+}
+@keyframes preloader-release {
+  to {
+    visibility: hidden;
+    pointer-events: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

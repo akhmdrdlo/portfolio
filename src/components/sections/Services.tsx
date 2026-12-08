@@ -80,7 +80,7 @@ function Showcase({ category }: { category: RateCategory }) {
   if (category.id === "video") {
     return (
       <a href="#video" className="group relative block aspect-video overflow-hidden border-4 border-surface shadow-sticker" data-cursor="Play">
-        <Image src="https://i.ytimg.com/vi/t6gmjf0Fw3U/hqdefault.jpg" alt="Cuplikan video profil jurusan" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+        <Image src="https://i.ytimg.com/vi/t6gmjf0Fw3U/hqdefault.jpg" alt="Cuplikan video profil jurusan" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
         <span className="absolute inset-0 grid place-items-center bg-navy-deep/40">
           <span className="flex items-center gap-2 rounded-full bg-surface px-5 py-3 text-sm font-bold text-ink">
             <Play size={16} className="fill-current" /> Tonton contoh video
@@ -117,8 +117,8 @@ function WebsitePanel() {
     <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16">
       <div className="flex flex-col gap-6">
         <div>
-          <p className="eyebrow text-terracotta">Kategori {w.index} · {w.hook}</p>
-          <h3 className="display mt-3 text-[clamp(2.4rem,5vw,4rem)]">{w.name}</h3>
+          <h3 className="display text-[clamp(2.4rem,5vw,4rem)]">{w.name}</h3>
+          <p className="mt-2 font-semibold text-terracotta">{w.hook}</p>
           <p className="mt-4 max-w-md text-lg leading-relaxed text-ink-body">{w.pitch}</p>
         </div>
         <ol className="flex flex-col gap-3">
@@ -171,7 +171,7 @@ export function Services() {
     <RevealSection id="layanan" className="relative overflow-clip bg-canvas py-24 md:py-32" ariaLabel="Layanan dan harga">
       <div className="mx-auto max-w-[1440px] px-4 md:px-8">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <SectionHeading index="07" eyebrow="Rate card" title={<>Mau bikin apa<br /><span className="text-terracotta">hari ini?</span></>} />
+          <SectionHeading title={<>Mau bikin apa<br />hari ini?</>} />
           <p className="max-w-sm text-ink-body" data-reveal>
             Pilih layanannya, atur jumlahnya, lalu kirim brief langsung ke WhatsApp. Estimasinya kehitung otomatis.
           </p>
@@ -259,8 +259,8 @@ export function Services() {
           >
             <div className="flex flex-col gap-8">
               <div>
-                <p className="eyebrow text-terracotta">Kategori {active.index} · {active.hook}</p>
-                <h3 className="display mt-3 text-[clamp(2.4rem,5vw,4rem)]">{active.name}</h3>
+                <h3 className="display text-[clamp(2.4rem,5vw,4rem)]">{active.name}</h3>
+                <p className="mt-2 font-semibold text-terracotta">{active.hook}</p>
                 <p className="mt-4 max-w-md text-lg leading-relaxed text-ink-body">{active.pitch}</p>
               </div>
               <Showcase category={active} />

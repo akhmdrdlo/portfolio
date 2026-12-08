@@ -96,11 +96,9 @@ export function Works() {
       <div className="mx-auto max-w-[1440px] px-4 md:px-8">
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <SectionHeading
-            index="02"
-            eyebrow="Karya pilihan"
             title={
               <>
-                Desain yang <span className="text-terracotta">sudah tayang.</span>
+                Desain yang sudah tayang.
               </>
             }
           />
@@ -210,7 +208,7 @@ function WorkDetail({ work }: { work: Work }) {
           quality={85}
           className={
             work.cutout
-              ? "max-h-[56svh] w-auto object-contain drop-shadow-[0_18px_24px_rgba(22,43,77,0.25)]"
+              ? "max-h-[56svh] w-auto object-contain drop-shadow-cutout"
               : "max-h-[70svh] w-auto border-4 border-surface object-contain shadow-sticker-lift"
           }
         />
@@ -234,8 +232,8 @@ function WorkDetail({ work }: { work: Work }) {
       </div>
       <div className="flex flex-col gap-6 p-6 md:overflow-y-auto md:p-10">
         <div>
-          <p className="eyebrow mb-3 text-terracotta">{category}</p>
           <h3 className="display text-5xl">{work.title}</h3>
+          <p className="mt-2 text-sm font-semibold text-terracotta">{category}</p>
           <p className="mt-2 font-semibold text-navy-muted">{work.client}</p>
         </div>
         <p className="leading-relaxed text-ink-body">{work.summary}</p>

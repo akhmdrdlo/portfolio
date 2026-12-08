@@ -43,7 +43,7 @@ export function EstimatorDock() {
               </motion.span>
             </span>
             <span className="text-left leading-tight">
-              <span className="block text-[0.7rem] font-semibold uppercase tracking-wider text-sparkle">Estimasi{summary.isFloor ? " mulai" : ""}</span>
+              <span className="block text-xs font-semibold text-sparkle">Estimasi{summary.isFloor ? " mulai" : ""}</span>
               <span className="block font-bold tabular-nums">{formatRupiah(summary.total)}</span>
             </span>
           </motion.button>
